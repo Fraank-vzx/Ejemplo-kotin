@@ -1,6 +1,6 @@
 package com.example.myapplication
 
-import androidx.compose.animation.AnimatedVisibility
+import  androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -18,32 +18,15 @@ import org.jetbrains.compose.resources.painterResource
 
 import myapplication.shared.generated.resources.Res
 import myapplication.shared.generated.resources.compose_multiplatform
+import com.example.myapplication.screens.VacancyScreen
 
 @Composable
 @Preview
+@Composable
 fun App() {
+
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
-            }
-        }
+
+        VacancyScreen()
     }
 }
